@@ -1,0 +1,47 @@
+# ── Secrets ──────────────────────────
+.env
+.env.*
+*.pem
+*.key
+
+# ── Database & Data ─────────────────────────
+*.db
+data/pipeline.db
+data/raw/
+data/cleaned/
+data/processed/
+
+# ── ML Models (large files) ─────────
+data/models/
+*.keras
+*.h5
+
+# ── Python ───────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+
+# ── IDE ──────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ── OS ───────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs & Reports ───────────────────
+logs/*.log
+data/reports/*.pdf
+
+# ── Temp ─────────────────────────────
+*.tmp
+*.bak
+newplot.png

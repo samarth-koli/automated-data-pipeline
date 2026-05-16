@@ -1,0 +1,84 @@
+# ─────────────────────────────────────────────
+# Pipeline Configuration
+# ─────────────────────────────────────────────
+
+pipeline:
+  name: "Automated Financial Data Pipeline"
+  version: "1.0.0"
+  environment: "development"
+
+data_sources:
+  stocks:
+    tickers: ["AAPL", "MSFT", "GOOGL", "AMZN", "TSLA", "RELIANCE.NS", "TCS.NS", "INFY.NS"]
+    period: "2y"         # 1d, 5d, 1mo, 3mo, 6mo, 1y, 2y, 5y, max
+    interval: "1d"        # 1m, 5m, 15m, 1h, 1d
+    source: "yfinance"
+
+  crypto:
+    tickers: ["BTC-USD", "ETH-USD", "BNB-USD"]
+    period: "2y"
+    interval: "1d"
+    source: "yfinance"
+
+  macro:
+    tickers: ["^GSPC", "^DJI", "^IXIC", "GC=F", "CL=F"]   # S&P500, Dow, NASDAQ, Gold, Oil
+    period: "2y"
+    interval: "1d"
+    source: "yfinance"
+
+paths:
+  raw_data: "data/raw"
+  cleaned_data: "data/cleaned"
+  processed_data: "data/processed/analytics_ready"
+  logs: "logs"
+  reports: "data/reports"
+
+cleaning:
+  missing_value_strategy: "ffill"       # ffill, bfill, drop, mean
+  outlier_method: "iqr"                 # iqr, zscore
+  outlier_threshold: 1.5
+  duplicate_subset: ["Date", "Ticker"]
+
+transformation:
+  rolling_windows: [7, 14, 30]
+  ma_periods: [20, 50, 200]
+
+reporting:
+  formats: ["pdf", "html"]
+  send_email: false                     # set true when email is configured
+  dashboard_port: 8501
+
+ai_layer:
+  model: "gemini-1.5-flash"
+  max_tokens: 1024
+  enabled: true                         # set false if no API key
+
+# ── ML Stock Prediction ─────────────────────
+prediction:
+  enabled: true
+  horizons: [7, 30]                     # days ahead to predict
+  models: ["linear", "random_forest", "gradient_boosting"]
+  default_model: "random_forest"                 # Default model is now random forest
+  train_test_split: 0.8
+  retrain_interval_hours: 24            # retrain if model older than this
+  model_cache_dir: "data/models"
+  lstm:
+    sequence_length: 30
+    epochs: 50
+    batch_size: 32
+  backtesting:
+    enabled: true
+    initial_train_ratio: 0.6
+    step_size: 5
+
+# ── AI Agent Configuration ──────────────────
+ai_agents:
+  enabled: true
+  agent_model: "gemini-1.5-flash"
+  confidence_threshold: 60             # minimum confidence to generate signal
+  portfolio_advice: true               # generate portfolio-level advice
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"
+  file: "logs/pipeline.log"

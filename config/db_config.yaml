@@ -1,0 +1,11 @@
+database:
+  engine: "sqlite"
+  path: "data/pipeline.db"
+  echo: false                 # set true for SQL query logging
+
+tables:
+  raw_stock_data: "raw_stock_data"
+  cleaned_stock_data: "cleaned_stock_data"
+  kpi_metrics: "kpi_metrics"
+  pipeline_runs: "pipeline_runs"
+  data_quality_report: "data_quality_report"
